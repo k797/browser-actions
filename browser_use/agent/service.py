@@ -1793,12 +1793,15 @@ class Agent(Generic[Context, AgentStructuredOutput]):
 	async def close(self):
 		"""Close all resources"""
 		try:
+			# MODIFIED: Commenting out browser kill to keep it alive after task completion
 			# Only close browser if keep_alive is False (or not set)
 			if self.browser_session is not None:
-				if not self.browser_session.browser_profile.keep_alive:
-					# Kill the browser session - this dispatches BrowserStopEvent,
-					# stops the EventBus with clear=True, and recreates a fresh EventBus
-					await self.browser_session.kill()
+				# COMMENTED OUT: Browser will stay alive for reuse
+				# if not self.browser_session.browser_profile.keep_alive:
+				# 	# Kill the browser session - this dispatches BrowserStopEvent,
+				# 	# stops the EventBus with clear=True, and recreates a fresh EventBus
+				# 	await self.browser_session.kill()
+				self.logger.info("🌐 Keeping browser session alive (browser kill commented out)")
 
 			# Force garbage collection
 			gc.collect()
